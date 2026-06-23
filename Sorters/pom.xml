@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ==================== Project Identity ==================== -->
+    <!-- These identify your project. Change them to match yours. -->
+    <groupId>org.seg3103</groupId>          <!-- Organization / group name -->
+    <artifactId>sorters-demo</artifactId> <!-- Project name -->
+    <version>1.0</version>                   <!-- Version number -->
+    <packaging>jar</packaging>
+
+    <!-- ==================== Compiler Settings ==================== -->
+    <properties>
+        <!-- Use "release" instead of "source/target" for better API compatibility checks -->
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <!-- ==================== Dependencies ==================== -->
+    <dependencies>
+        <!-- JUnit 5: unit testing framework for Java -->
+        <!-- scope=test means this is only used during testing, not packaged into final jar -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.10.2</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <!-- ==================== Build Plugins ==================== -->
+    <build>
+        <plugins>
+            <!-- JaCoCo: code coverage tool -->
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>0.8.14</version>
+                <executions>
+
+                    <!-- Step 1: Attach the JaCoCo agent before tests run -->
+                    <!-- The agent records which lines of code are executed during testing -->
+                    <execution>
+                        <id>prepare-agent</id>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+
+                    <!-- Step 2: Generate the HTML coverage report after tests finish -->
+                    <!-- phase=test ensures the report is generated when you run "mvn test" -->
+                    <!-- Without phase=test, the default is "verify", meaning you'd need "mvn verify" -->
+                    <execution>
+                        <id>report</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+    <!-- After running "mvn clean test", open target/site/jacoco/index.html to view the report -->
+
+</project>

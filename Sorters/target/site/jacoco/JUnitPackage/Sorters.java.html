@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Sorters.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">sorters-demo</a> &gt; <a href="index.source.html" class="el_package">JUnitPackage</a> &gt; <span class="el_source">Sorters.java</span></div><h1>Sorters.java</h1><pre class="source lang-java linenums">package JUnitPackage;
+
+<span class="nc" id="L3">public class Sorters {</span>
+    public char[] result;
+
+    // Ensures that char array is valid input
+    public static boolean checkInput(char[] values){
+<span class="fc bfc" id="L8" title="All 2 branches covered.">        if (values == null) return false;</span>
+<span class="fc bfc" id="L9" title="All 2 branches covered.">        for (char value : values) {</span>
+<span class="fc bfc" id="L10" title="All 2 branches covered.">            if (!isLetterOrDigit(value)) return false;</span>
+        }
+<span class="fc" id="L12">        return true;</span>
+    }
+
+    //method that sorts a char array into its reverse alphabetical order
+    public static char[] reverseSort(char[] values) {
+<span class="fc bfc" id="L17" title="All 2 branches covered.">        if(checkInput(values)) {</span>
+<span class="fc" id="L18">            boolean switches = true;</span>
+<span class="fc bfc" id="L19" title="All 2 branches covered.">            while (switches) {</span>
+<span class="fc" id="L20">                switches = false;</span>
+<span class="fc bfc" id="L21" title="All 2 branches covered.">                for (int i = 0; i &lt; values.length - 1; i++) {</span>
+<span class="fc bfc" id="L22" title="All 2 branches covered.">                    if (values[i] &lt; values[i + 1]) {</span>
+<span class="fc" id="L23">                        char save = values[i];</span>
+<span class="fc" id="L24">                        values[i] = values[i + 1];</span>
+<span class="fc" id="L25">                        values[i + 1] = save;</span>
+<span class="fc" id="L26">                        switches = true;</span>
+                    }
+                }
+            }
+<span class="fc" id="L30">            return values;</span>
+        }
+<span class="fc" id="L32">        else return null;</span>
+    }
+
+    public static char[] bubbleSort(char[] values){
+<span class="pc bpc" id="L36" title="1 of 2 branches missed.">        if(checkInput(values)){</span>
+<span class="fc" id="L37">            int n = values.length;</span>
+            char temp;
+            boolean swapped;
+<span class="pc bpc" id="L40" title="1 of 2 branches missed.">            for (int i = 0; i &lt; n - 1; i++) {</span>
+<span class="fc" id="L41">                swapped = false;</span>
+<span class="fc bfc" id="L42" title="All 2 branches covered.">                for (int j = 0; j &lt; n - i - 1; j++) {</span>
+<span class="fc bfc" id="L43" title="All 2 branches covered.">                    if (values[j] &gt; values[j + 1]) {</span>
+
+                        // Swap arr[j] and arr[j+1]
+<span class="fc" id="L46">                        temp = values[j];</span>
+<span class="fc" id="L47">                        values[j] = values[j + 1];</span>
+<span class="fc" id="L48">                        values[j + 1] = temp;</span>
+<span class="fc" id="L49">                        swapped = true;</span>
+                    }
+                }
+
+                // If no two elements were
+                // swapped by inner loop, then break
+<span class="fc bfc" id="L55" title="All 2 branches covered.">                if (!swapped) break;</span>
+            }
+<span class="fc" id="L57">            return values;</span>
+        }
+<span class="nc" id="L59">        else return null;</span>
+    }
+
+
+    // Source - https://stackoverflow.com/a/32242065
+    // Posted by mr5, modified by community. See post 'Timeline' for change history
+    // Retrieved 2026-06-05, License - CC BY-SA 3.0
+
+    private static boolean isLetterOrDigit(char c) {
+<span class="pc bpc" id="L68" title="3 of 12 branches missed.">        return (c &gt;= 'a' &amp;&amp; c &lt;= 'z') ||</span>
+                (c &gt;= 'A' &amp;&amp; c &lt;= 'Z') ||
+                (c &gt;= '0' &amp;&amp; c &lt;= '9');
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

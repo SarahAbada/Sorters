@@ -1,0 +1,3 @@
+artifactId=sorters-demo
+groupId=org.seg3103
+version=1.0
